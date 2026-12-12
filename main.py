@@ -8,17 +8,17 @@ def main():
 
     print(product1.name)
     print(product1.description)
-    print(product1.price)
+
     print(product1.quantity)
 
     print(product2.name)
     print(product2.description)
-    print(product2.price)
+
     print(product2.quantity)
 
     print(product3.name)
     print(product3.description)
-    print(product3.price)
+
     print(product3.quantity)
 
     category1 = Category("Смартфоны",
@@ -29,7 +29,7 @@ def main():
     print(category1.description)
     print(len(category1.products))
     print(category1.category_count())
-    print(category1.product_count())
+
 
     product4 = Product("55\" QLED 4K", "Фоновая подсветка", 123000.0, 7)
     category2 = Category("Телевизоры",
@@ -42,7 +42,7 @@ def main():
     print(category2.products)
 
     print(category1.category_count())
-    print(category1.product_count())
+
 
 
 if __name__ == "__main__":
