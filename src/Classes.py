@@ -17,7 +17,7 @@ class Product:
         price = dict_product["price"]
         quantity = dict_product["quantity"]
 
-        res = cls(name,description,price,quantity)
+        res = cls(name, description, price, quantity)
 
         return res
 
@@ -39,17 +39,21 @@ class Product:
 class Category:
     
     product_count = 0
+    category_count = 0
+
 
     def __init__(self, name: str, description: str, products: list[Product]):
         self.name = name
         self.description = description
         self.__products = products
 
+        Category.category_count += 1
 
     # Работает Задание 2
     def add_product(self, product: Product):
         self.__products.append(product)
         Category.product_count += 1
+
 
 
 
@@ -62,7 +66,3 @@ class Category:
         return result
 
 
-    def category_count(self) -> int:
-        result = sum([p.quantity for p in self.__products])
-
-        return result
