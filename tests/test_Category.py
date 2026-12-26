@@ -79,6 +79,58 @@ def test_price_setter_negative_price(capsys):
 
 
 
+from src.Classes import Product, Category, CategoryIterator
+
+
+def test_iterator_returns_products_in_order():
+    p1 = Product("A", "d", 10, 1)
+    p2 = Product("B", "d", 20, 2)
+    p3 = Product("C", "d", 30, 3)
+    cat = Category("C", "d", [p1, p2, p3])
+
+    iterator = CategoryIterator(cat)
+
+    assert list(iterator) == [p1, p2, p3]
+
+
+def test_iterator_empty_category():
+    cat = Category("C", "d", [])
+    iterator = CategoryIterator(cat)
+
+    assert list(iterator) == []
+
+
+def test_iterator_for_loop():
+    p1 = Product("A", "d", 10, 1)
+    p2 = Product("B", "d", 20, 2)
+    cat = Category("C", "d", [p1, p2])
+
+    collected = []
+    for product in CategoryIterator(cat):
+        collected.append(product)
+
+    assert collected == [p1, p2]
+
+
+def test_iterator_raises_stop_iteration():
+    cat = Category("C", "d", [Product("A", "d", 10, 1)])
+    iterator = CategoryIterator(cat)
+
+    next(iterator)  # первый товар
+
+    with pytest.raises(StopIteration):
+        next(iterator)  # товары закончились
+
+
+def test_iterator_returns_self_from_iter():
+    cat = Category("C", "d", [Product("A", "d", 10, 1)])
+    iterator = CategoryIterator(cat)
+
+    assert iter(iterator) is iterator
+
+
+
+
 
 
 
