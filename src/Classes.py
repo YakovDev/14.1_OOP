@@ -87,3 +87,27 @@ class Category:
         return f"{self.name}, количество продуктов: {self.total_category()} шт."
 
 
+class CategoryIterator:
+
+
+
+
+    def __init__(self,category):
+        self.__category = category._Category__products
+        self.position = 0
+
+    def  __iter__(self):
+        return self
+
+
+    def __next__(self):
+
+        if self.position >= len(self.__category):
+            raise StopIteration
+        else:
+            result = self.__category[self.position]
+            self.position += 1
+            return result
+
+
+
