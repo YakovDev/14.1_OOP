@@ -1,8 +1,11 @@
-
+from itertools import product
+from unittest import result
 
 
 class Product:
 
+
+    quantity_Product = 0
 
     def __init__(self, name: str, description: str, price: float | int, quantity: int):
         self.name = name
@@ -17,10 +20,9 @@ class Product:
         price = dict_product["price"]
         quantity = dict_product["quantity"]
 
-        res = cls(name, description, price, quantity)
+        res = cls(name,description,price,quantity)
 
         return res
-
 
     @property
     def price(self):
@@ -35,9 +37,21 @@ class Product:
             self.__price = value
 
 
+    def __str__(self):
+        price = self.price
+        return f"{self.name}, {price} руб. Остаток: {self.quantity} шт."
+
+
+    def __add__(self, other):
+        if not isinstance(other, Product):
+            return NotImplemented
+
+        return self.price * self.quantity + other.price * other.quantity
+
+
 
 class Category:
-    
+
     product_count = 0
     category_count = 0
 
@@ -49,6 +63,7 @@ class Category:
 
         Category.category_count += 1
 
+
     # Работает Задание 2
     def add_product(self, product: Product):
         self.__products.append(product)
@@ -56,13 +71,19 @@ class Category:
 
 
 
-
     @property
     def products(self):
-        result = ""
-        for product in self.__products:
-            note = f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
-            result += note
+        return "".join(f"{product}\n" for product in self.__products)
+
+
+    def total_category(self) -> int:
+        result = sum([p.quantity for p in self.__products])
+
         return result
+
+
+    def __str__(self):
+
+        return f"{self.name}, количество продуктов: {self.total_category()} шт."
 
 
